@@ -1,0 +1,263 @@
+{
+  "dataset": {
+    "source": "ogbn-arxiv",
+    "n_papers": 169343,
+    "n_edges": 1166243
+  },
+  "protocol": {
+    "train_cutoff": 2017,
+    "val_cutoff": 2018,
+    "test_end": 2020,
+    "max_seeds": 3,
+    "seed_counts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "main_k": 3,
+    "min_targets": 2,
+    "max_queries": 500,
+    "cold_indegree": 2,
+    "recent_years": 2
+  },
+  "val": {
+    "pool": 90941,
+    "queries": 500
+  },
+  "test": {
+    "pool": 120740,
+    "queries": 500,
+    "avg_targets": 11.15,
+    "cold_target_share": 0.14385650224215246
+  },
+  "leakage_audit": {
+    "val": {
+      "pool_years_le_cutoff": true,
+      "queries_after_cutoff": true,
+      "queries_not_in_pool": true,
+      "graph_shape_is_pool": true,
+      "graph_edge_count_matches_pool_edges": true,
+      "graph_no_edge_from_future": true,
+      "graph_no_edge_to_future": true,
+      "no_query_edges_in_graph": true,
+      "seeds_targets_disjoint_and_in_pool": true,
+      "text_models_fit_on_pool_only": true
+    },
+    "test": {
+      "pool_years_le_cutoff": true,
+      "queries_after_cutoff": true,
+      "queries_not_in_pool": true,
+      "graph_shape_is_pool": true,
+      "graph_edge_count_matches_pool_edges": true,
+      "graph_no_edge_from_future": true,
+      "graph_no_edge_to_future": true,
+      "no_query_edges_in_graph": true,
+      "seeds_targets_disjoint_and_in_pool": true,
+      "text_models_fit_on_pool_only": true
+    }
+  },
+  "embedding_report": {
+    "probe_papers": 200,
+    "k": 10,
+    "neighbour_citation_agreement": 0.413,
+    "random_citation_agreement": 0.015
+  },
+  "graph_report": {
+    "n_nodes": 120740,
+    "n_edges": 622466,
+    "in_degree": {
+      "p50": 1.0,
+      "p90": 9.0,
+      "p99": 62.0,
+      "max": 6245.0,
+      "mean": 5.155425071716309
+    },
+    "out_degree": {
+      "p50": 3.0,
+      "p90": 13.0,
+      "p99": 31.0,
+      "max": 432.0,
+      "mean": 5.155425071716309
+    },
+    "frac_uncited": 0.38258240848103364,
+    "frac_no_refs": 0.13912539340732152,
+    "avg_local_clustering": 0.23219873422725018,
+    "sampled_nodes": 3000,
+    "top_pagerank_nodes": [
+      12760,
+      20761,
+      29914,
+      24589,
+      33350
+    ]
+  },
+  "stage1_latency": {
+    "index": "hnsw",
+    "n_docs": 120740,
+    "dim": 384,
+    "top_k": 1000,
+    "latency_ms_p50": 3.4804789997906482,
+    "latency_ms_p95": 4.778350999663415
+  },
+  "timings_s": {
+    "load_data_s": 6.296771287918091,
+    "build_val_snapshot_s": 372.36345291137695,
+    "tuning_s": 1118.7386162281036,
+    "build_test_snapshot_s": 488.3353078365326,
+    "hybrid_candidate_build_s": {
+      "0": 18.078935146331787,
+      "1": 21.61986517906189,
+      "2": 22.559711694717407,
+      "3": 24.219775438308716
+    },
+    "evaluation_s": 183.7733497619629
+  },
+  "tuned_weights": {
+    "0": {
+      "sem": 0.2434,
+      "lex": 0.3082,
+      "pr": -0.0024,
+      "indeg": 0.8078,
+      "ppr": -0.0,
+      "cocit": 0.0,
+      "coupl": 0.0,
+      "direct": 0.0,
+      "age": -0.4395
+    },
+    "1": {
+      "sem": 0.6734,
+      "lex": 0.2132,
+      "pr": 0.1051,
+      "indeg": 0.5589,
+      "ppr": 0.2721,
+      "cocit": 0.0719,
+      "coupl": -0.0002,
+      "direct": 0.0769,
+      "age": -0.3041
+    },
+    "2": {
+      "sem": 0.5778,
+      "lex": 0.3658,
+      "pr": 0.0902,
+      "indeg": 0.4795,
+      "ppr": 0.4669,
+      "cocit": 0.0617,
+      "coupl": 0.005,
+      "direct": 0.066,
+      "age": -0.2609
+    },
+    "3": {
+      "sem": 0.2253,
+      "lex": 0.2853,
+      "pr": 0.1407,
+      "indeg": 0.374,
+      "ppr": 0.7283,
+      "cocit": 0.0962,
+      "coupl": -0.0155,
+      "direct": 0.0515,
+      "age": -0.407
+    }
+  },
+  "lr_weights": {
+    "0": {
+      "sem": 0.6188,
+      "lex": 0.6129,
+      "pr": 0.0787,
+      "indeg": 1.3155,
+      "ppr": 0.0,
+      "cocit": 0.0,
+      "coupl": 0.0,
+      "direct": 0.0,
+      "age": -0.6517
+    },
+    "1": {
+      "sem": 0.6794,
+      "lex": 0.6474,
+      "pr": 0.0805,
+      "indeg": 1.0772,
+      "ppr": 0.7906,
+      "cocit": 0.1267,
+      "coupl": -0.0093,
+      "direct": 0.0299,
+      "age": -0.4189
+    },
+    "2": {
+      "sem": 0.5914,
+      "lex": 0.626,
+      "pr": 0.1035,
+      "indeg": 0.8656,
+      "ppr": 0.9659,
+      "cocit": 0.1988,
+      "coupl": -0.0046,
+      "direct": -0.0079,
+      "age": -0.3579
+    },
+    "3": {
+      "sem": 0.5018,
+      "lex": 0.6268,
+      "pr": 0.1114,
+      "indeg": 0.7978,
+      "ppr": 0.9152,
+      "cocit": 0.2712,
+      "coupl": 0.0098,
+      "direct": 0.0049,
+      "age": -0.3797
+    }
+  },
+  "val_ndcg10": {
+    "0": 0.2967088819522861,
+    "1": 0.3529487151827931,
+    "2": 0.37509990271426985,
+    "3": 0.41370072800879065
+  },
+  "stage1_candidate_recall_test": 0.8658295964125561,
+  "error_analysis": {
+    "queries_zero_ndcg": {
+      "embedding_only": 0.346,
+      "graph_only": 0.238,
+      "hybrid_linear": 0.11
+    },
+    "hybrid_beats_embedding_share": 0.774,
+    "embedding_beats_hybrid_share": 0.146,
+    "hybrid_beats_graph_share": 0.652,
+    "graph_beats_hybrid_share": 0.234,
+    "ndcg_by_num_targets": {
+      "2-3": {
+        "n": 88,
+        "hybrid": 0.31778196565165606,
+        "embedding_only": 0.1448394440651036,
+        "graph_only": 0.2079697887247873
+      },
+      "4-6": {
+        "n": 111,
+        "hybrid": 0.35707729855906833,
+        "embedding_only": 0.18224537765667378,
+        "graph_only": 0.23719783704752534
+      },
+      "7-12": {
+        "n": 137,
+        "hybrid": 0.3651640712494557,
+        "embedding_only": 0.15607649227811213,
+        "graph_only": 0.24597239246525868
+      },
+      "13+": {
+        "n": 164,
+        "hybrid": 0.5067553054496617,
+        "embedding_only": 0.23339065828979327,
+        "graph_only": 0.40726571531056316
+      }
+    },
+    "ndcg_by_stage1_ceiling": {
+      "<=50%": {
+        "n": 16,
+        "hybrid": 0.09048855037848896
+      },
+      ">50%": {
+        "n": 484,
+        "hybrid": 0.41175190943443485
+      }
+    },
+    "queries_with_no_target_in_stage1": 0.0
+  }
+}

@@ -1,0 +1,47 @@
+# Offline end-to-end run on the synthetic corpus (no network, no GPU, ~15-25 min on 2 CPU cores).
+seed: 0
+output_dir: results/synthetic
+
+data:
+  source: synthetic
+  synthetic:
+    n_papers: 20000
+    year_start: 2005
+    year_end: 2024
+    mean_refs: 12.0
+    seed: 0
+
+protocol:                 # temporal split (see docs/PROTOCOL.md)
+  train_cutoff: 2020      # val snapshot = papers <= 2020
+  val_cutoff: 2021        # val queries = 2021 ; test snapshot = papers <= 2021
+  test_end: 2024          # test queries = 2022..2024
+  max_seeds: 3            # reading-history seeds revealed (k in seed_counts)
+  seed_counts: [0, 1, 2, 3]
+  main_k: 3
+  min_targets: 2          # labels per query (refs left after seeds)
+  max_queries: 1500       # cap per split (val / test)
+  cold_indegree: 2        # target is "cold" if cited <= this many times in snapshot
+  recent_years: 2         # target is "recent" if within this many years of cutoff
+
+embedding:
+  encoder: lsa            # lsa (offline) | sbert (needs sentence-transformers + model download)
+  dim: 128
+  model: sentence-transformers/all-MiniLM-L6-v2
+  index: flat             # flat | hnsw
+
+graph:
+  pagerank_alpha: 0.85
+  ppr_alpha: 0.5
+  ppr_iters: 15
+
+hybrid:
+  stage1_k: 1000
+  graph_expansion: true
+  expansion_cap: 300
+  tune_random: 120
+  tune_passes: 2
+  k_sweep: [50, 100, 300, 1000]
+
+eval:
+  topn: 100
+  n_boot: 5000

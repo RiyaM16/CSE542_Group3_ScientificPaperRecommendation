@@ -1,0 +1,21 @@
+# Tiny config used by the test-suite / `make smoke` (~1 minute).
+seed: 0
+output_dir: results/smoke
+data:
+  source: synthetic
+  synthetic: {n_papers: 3000, year_start: 2010, year_end: 2024, mean_refs: 12.0, seed: 1}
+protocol:
+  train_cutoff: 2021
+  val_cutoff: 2022
+  test_end: 2024
+  max_seeds: 3
+  seed_counts: [0, 3]
+  main_k: 3
+  min_targets: 2
+  max_queries: 150
+  cold_indegree: 2
+  recent_years: 2
+embedding: {encoder: lsa, dim: 64, index: flat}
+graph: {pagerank_alpha: 0.85, ppr_alpha: 0.5, ppr_iters: 10}
+hybrid: {stage1_k: 300, graph_expansion: true, expansion_cap: 100, tune_random: 30, tune_passes: 1, k_sweep: [50, 300]}
+eval: {topn: 100, n_boot: 500}

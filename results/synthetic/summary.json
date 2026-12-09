@@ -1,0 +1,268 @@
+{
+  "dataset": {
+    "source": "synthetic",
+    "n_papers": 20000,
+    "n_edges": 221037
+  },
+  "protocol": {
+    "train_cutoff": 2020,
+    "val_cutoff": 2021,
+    "test_end": 2024,
+    "max_seeds": 3,
+    "seed_counts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "main_k": 3,
+    "min_targets": 2,
+    "max_queries": 1500,
+    "cold_indegree": 2,
+    "recent_years": 2
+  },
+  "val": {
+    "pool": 11615,
+    "queries": 1500
+  },
+  "test": {
+    "pool": 13350,
+    "queries": 1500,
+    "avg_targets": 9.068666666666667,
+    "cold_target_share": 0.24178490038961994
+  },
+  "leakage_audit": {
+    "val": {
+      "pool_years_le_cutoff": true,
+      "queries_after_cutoff": true,
+      "queries_not_in_pool": true,
+      "graph_shape_is_pool": true,
+      "graph_edge_count_matches_pool_edges": true,
+      "graph_no_edge_from_future": true,
+      "graph_no_edge_to_future": true,
+      "no_query_edges_in_graph": true,
+      "seeds_targets_disjoint_and_in_pool": true,
+      "text_models_fit_on_pool_only": true
+    },
+    "test": {
+      "pool_years_le_cutoff": true,
+      "queries_after_cutoff": true,
+      "queries_not_in_pool": true,
+      "graph_shape_is_pool": true,
+      "graph_edge_count_matches_pool_edges": true,
+      "graph_no_edge_from_future": true,
+      "graph_no_edge_to_future": true,
+      "no_query_edges_in_graph": true,
+      "seeds_targets_disjoint_and_in_pool": true,
+      "text_models_fit_on_pool_only": true
+    }
+  },
+  "embedding_report": {
+    "probe_papers": 200,
+    "k": 10,
+    "neighbour_citation_agreement": 0.4325,
+    "random_citation_agreement": 0.0865,
+    "topic_purity_at_k (synthetic only)": 0.9010000000000001
+  },
+  "graph_report": {
+    "n_nodes": 13350,
+    "n_edges": 146410,
+    "in_degree": {
+      "p50": 2.0,
+      "p90": 25.0,
+      "p99": 143.0,
+      "max": 1201.0,
+      "mean": 10.967041015625
+    },
+    "out_degree": {
+      "p50": 9.0,
+      "p90": 21.0,
+      "p99": 39.0,
+      "max": 60.0,
+      "mean": 10.967041015625
+    },
+    "frac_uncited": 0.3155056179775281,
+    "frac_no_refs": 0.01902621722846442,
+    "avg_local_clustering": 0.07021332927220093,
+    "sampled_nodes": 3000,
+    "top_pagerank_nodes": [
+      79,
+      224,
+      101,
+      228,
+      214
+    ]
+  },
+  "stage1_latency": {
+    "index": "flat",
+    "n_docs": 13350,
+    "dim": 128,
+    "top_k": 1000,
+    "latency_ms_p50": 0.9900354999956562,
+    "latency_ms_p95": 1.696513550024292
+  },
+  "timings_s": {
+    "load_data_s": 30.502713441848755,
+    "build_val_snapshot_s": 2.883150815963745,
+    "build_test_snapshot_s": 2.8817615509033203,
+    "tuning_s": 907.7766032218933,
+    "hybrid_candidate_build_s": {
+      "0": 6.132684230804443,
+      "1": 7.904555797576904,
+      "2": 9.147843837738037,
+      "3": 10.721548080444336
+    },
+    "evaluation_s": 62.86351275444031
+  },
+  "tuned_weights": {
+    "0": {
+      "sem": 0.5318,
+      "lex": 0.3756,
+      "pr": 0.7442,
+      "indeg": -0.0007,
+      "ppr": -0.0,
+      "cocit": -0.0,
+      "coupl": -0.0,
+      "direct": 0.0,
+      "age": -0.149
+    },
+    "1": {
+      "sem": 0.6097,
+      "lex": 0.1771,
+      "pr": 0.4891,
+      "indeg": 0.3307,
+      "ppr": 0.3544,
+      "cocit": 0.127,
+      "coupl": -0.0374,
+      "direct": -0.0284,
+      "age": -0.3231
+    },
+    "2": {
+      "sem": 0.5653,
+      "lex": 0.0821,
+      "pr": 0.4535,
+      "indeg": 0.1533,
+      "ppr": 0.6572,
+      "cocit": 0.0294,
+      "coupl": 0.0174,
+      "direct": -0.1051,
+      "age": 0.0187
+    },
+    "3": {
+      "sem": 0.5466,
+      "lex": 0.0794,
+      "pr": 0.4384,
+      "indeg": 0.2964,
+      "ppr": 0.6354,
+      "cocit": 0.0569,
+      "coupl": -0.0042,
+      "direct": -0.0508,
+      "age": -0.0724
+    }
+  },
+  "lr_weights": {
+    "0": {
+      "sem": 0.571,
+      "lex": 0.1051,
+      "pr": -0.2735,
+      "indeg": 1.5268,
+      "ppr": 0.0,
+      "cocit": 0.0,
+      "coupl": 0.0,
+      "direct": 0.0,
+      "age": -0.7739
+    },
+    "1": {
+      "sem": 0.7646,
+      "lex": 0.0415,
+      "pr": -0.425,
+      "indeg": 1.7455,
+      "ppr": 0.2475,
+      "cocit": 0.007,
+      "coupl": 0.0438,
+      "direct": -0.0542,
+      "age": -0.8495
+    },
+    "2": {
+      "sem": 0.717,
+      "lex": 0.0403,
+      "pr": -0.4244,
+      "indeg": 1.6922,
+      "ppr": 0.3541,
+      "cocit": 0.0244,
+      "coupl": 0.0895,
+      "direct": -0.0996,
+      "age": -0.8577
+    },
+    "3": {
+      "sem": 0.6879,
+      "lex": 0.0435,
+      "pr": -0.4097,
+      "indeg": 1.6497,
+      "ppr": 0.3815,
+      "cocit": 0.0663,
+      "coupl": 0.1175,
+      "direct": -0.1214,
+      "age": -0.868
+    }
+  },
+  "val_ndcg10": {
+    "0": 0.06209817615443675,
+    "1": 0.06765785894236019,
+    "2": 0.07078299515314537,
+    "3": 0.07276834901521051
+  },
+  "stage1_candidate_recall_test": 0.6991840035286334,
+  "error_analysis": {
+    "queries_zero_ndcg": {
+      "embedding_only": 0.8673333333333333,
+      "graph_only": 0.8233333333333334,
+      "hybrid_linear": 0.7213333333333334
+    },
+    "hybrid_beats_embedding_share": 0.25666666666666665,
+    "embedding_beats_hybrid_share": 0.08266666666666667,
+    "hybrid_beats_graph_share": 0.218,
+    "graph_beats_hybrid_share": 0.10666666666666667,
+    "ndcg_by_num_targets": {
+      "2-3": {
+        "n": 295,
+        "hybrid": 0.02457277881092477,
+        "embedding_only": 0.011980240454392025,
+        "graph_only": 0.016514274906870442
+      },
+      "4-6": {
+        "n": 402,
+        "hybrid": 0.03739236930803283,
+        "embedding_only": 0.013226516671156903,
+        "graph_only": 0.01964573765013052
+      },
+      "7-12": {
+        "n": 467,
+        "hybrid": 0.048464079151248646,
+        "embedding_only": 0.01866505625236063,
+        "graph_only": 0.03204340470978897
+      },
+      "13+": {
+        "n": 336,
+        "hybrid": 0.08719549043658611,
+        "embedding_only": 0.034018062117772405,
+        "graph_only": 0.047472756485133064
+      }
+    },
+    "ndcg_by_stage1_ceiling": {
+      "none": {
+        "n": 16,
+        "hybrid": 0.0
+      },
+      "<=50%": {
+        "n": 276,
+        "hybrid": 0.016519982285674136
+      },
+      ">50%": {
+        "n": 1208,
+        "hybrid": 0.057658606664347675
+      }
+    },
+    "queries_with_no_target_in_stage1": 0.010666666666666666
+  }
+}

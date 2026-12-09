@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Downloaded datasets and generated run output
+/data/
+/full-*.zip
+/results/smoke/
+/results/test_tmp/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Jupyter and operating-system files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

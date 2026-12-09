@@ -1,0 +1,11 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.2.3
+scikit-learn>=1.3
+faiss-cpu>=1.7.4
+matplotlib>=3.7
+pyyaml>=6.0
+flask>=3.0
+networkx>=3.0        # tests only
+pytest>=8.0          # tests only
+requests>=2.31       # only scripts/fetch_semantic_scholar.py

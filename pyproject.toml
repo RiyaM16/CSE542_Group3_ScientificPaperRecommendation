@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperrec"
+version = "1.0.0"
+description = "Scalable, temporally held-out comparison of semantic, graph and hybrid scientific-paper recommenders"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas>=2.2.3", "scikit-learn", "faiss-cpu", "matplotlib", "pyyaml", "flask"]
+
+[tool.setuptools.packages.find]
+include = ["paperrec*"]
+
+[tool.setuptools.package-data]
+"paperrec.app" = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning"]

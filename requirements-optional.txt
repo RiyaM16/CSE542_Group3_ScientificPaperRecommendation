@@ -1,0 +1,3 @@
+# Real-data / big-data extras
+sentence-transformers>=2.7   # sbert encoder (pulls torch)
+pyspark>=3.5                 # paperrec/spark_graph.py (needs a JVM)

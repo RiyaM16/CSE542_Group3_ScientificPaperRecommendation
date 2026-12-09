@@ -1,0 +1,47 @@
+{
+  "n_papers": 100000,
+  "n_edges_requested": 5000000,
+  "dim": 384,
+  "edges_after_dedup": 4939143,
+  "t_build_adjacency_s": 0.486380932999964,
+  "t_pagerank_s": 0.6979039279999597,
+  "t_degree_stats_s": 0.01671414399970672,
+  "degree_stats": {
+    "n_nodes": 100000,
+    "n_edges": 4939143,
+    "in_degree": {
+      "p50": 17.0,
+      "p90": 100.0,
+      "p99": 496.0,
+      "max": 52527.0,
+      "mean": 49.39142990112305
+    },
+    "out_degree": {
+      "p50": 49.0,
+      "p90": 59.0,
+      "p99": 66.0,
+      "max": 79.0,
+      "mean": 49.39142990112305
+    },
+    "frac_uncited": 0.04655,
+    "frac_no_refs": 1e-05
+  },
+  "t_clustering_sample3000_s": 1.3146785849999105,
+  "clustering": {
+    "avg_local_clustering": 0.02377311369777072,
+    "sampled_nodes": 3000
+  },
+  "t_ppr_batch128_s": 16.550397942000018,
+  "faiss_flat_top1000": {
+    "build_s": 0.11328950999995868,
+    "p50_ms": 17.568547000109902,
+    "p95_ms": 21.28588405025767
+  },
+  "faiss_hnsw_top1000": {
+    "build_s": 30.52066360100025,
+    "p50_ms": 3.1212405001497245,
+    "p95_ms": 3.6845132998450936,
+    "recall_vs_exact@1000": 0.90563
+  },
+  "meets_proposal_latency_target_100ms": true
+}

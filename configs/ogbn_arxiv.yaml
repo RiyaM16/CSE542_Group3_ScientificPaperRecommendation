@@ -1,0 +1,46 @@
+# Real-data run on ogbn-arxiv (see README "Real data").  GPU strongly recommended for sbert.
+seed: 0
+output_dir: results/ogbn_arxiv
+
+data:
+  source: ogbn_arxiv
+  raw_dir: data/ogbn_arxiv          # unzipped arxiv.zip (contains arxiv/raw, arxiv/mapping)
+  titleabs_tsv: data/ogbn_arxiv/titleabs.tsv.gz
+  max_papers: null
+
+protocol:                 # mirrors OGB's own temporal split: train <=2017, val 2018, test 2019+
+  train_cutoff: 2017
+  val_cutoff: 2018
+  test_end: 2020
+  max_seeds: 3
+  seed_counts: [0, 1, 2, 3]
+  main_k: 3
+  min_targets: 2
+  max_queries: 500
+  cold_indegree: 2
+  recent_years: 2
+
+embedding:
+  encoder: sbert
+  model: sentence-transformers/all-MiniLM-L6-v2   # or allenai/specter2_base (frozen!, see PROTOCOL.md caveat)
+  batch_size: 128
+  index: hnsw
+  hnsw_m: 32
+  ef_search: 128
+
+graph:
+  pagerank_alpha: 0.85
+  ppr_alpha: 0.5
+  ppr_iters: 15
+
+hybrid:
+  stage1_k: 1000
+  graph_expansion: true
+  expansion_cap: 300
+  tune_random: 200
+  tune_passes: 3
+  k_sweep: [50, 100, 300, 1000]
+
+eval:
+  topn: 100
+  n_boot: 10000

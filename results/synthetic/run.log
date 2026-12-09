@@ -1,0 +1,18 @@
+21:49:56 corpus: 20000 papers, 221037 edges, years 2005-2024
+21:50:02 val: pool=11615 queries=1500 | test: pool=13350 queries=1500
+21:50:02 leakage audit passed: {'val': 10, 'test': 10} checks each
+21:50:03 embedding agreement: {'probe_papers': 200, 'k': 10, 'neighbour_citation_agreement': 0.4325, 'random_citation_agreement': 0.0865, 'topic_purity_at_k (synthetic only)': 0.9010000000000001} | stage-1 latency: {'index': 'flat', 'n_docs': 13350, 'dim': 128, 'top_k': 1000, 'latency_ms_p50': 0.9900354999956562, 'latency_ms_p95': 1.696513550024292}
+21:50:42 tuned k=0: val NDCG@10=0.0621 stage1_recall=0.646 w={'sem': 0.53, 'lex': 0.38, 'pr': 0.74, 'indeg': -0.0, 'ppr': -0.0, 'cocit': -0.0, 'coupl': -0.0, 'direct': 0.0, 'age': -0.15}
+21:52:37 tuned k=1: val NDCG@10=0.0677 stage1_recall=0.722 w={'sem': 0.61, 'lex': 0.18, 'pr': 0.49, 'indeg': 0.33, 'ppr': 0.35, 'cocit': 0.13, 'coupl': -0.04, 'direct': -0.03, 'age': -0.32}
+21:54:45 tuned k=2: val NDCG@10=0.0708 stage1_recall=0.728 w={'sem': 0.57, 'lex': 0.08, 'pr': 0.45, 'indeg': 0.15, 'ppr': 0.66, 'cocit': 0.03, 'coupl': 0.02, 'direct': -0.11, 'age': 0.02}
+21:56:54 tuned k=3: val NDCG@10=0.0728 stage1_recall=0.731 w={'sem': 0.55, 'lex': 0.08, 'pr': 0.44, 'indeg': 0.3, 'ppr': 0.64, 'cocit': 0.06, 'coupl': -0.0, 'direct': -0.05, 'age': -0.07}
+21:58:39 ablation -semantic: val NDCG@10=0.0713
+22:00:30 ablation -lexical: val NDCG@10=0.0730
+22:02:07 ablation -authority: val NDCG@10=0.0621
+22:03:22 ablation -proximity: val NDCG@10=0.0627
+22:05:11 ablation -recency: val NDCG@10=0.0727
+22:05:52 evaluated k=0
+22:05:59 evaluated k=1
+22:06:06 evaluated k=2
+22:06:14 evaluated k=3
+22:07:02 done -> results/synthetic
