@@ -1,0 +1,313 @@
+{
+  "rater": "Group 3",
+  "basis": "titles only",
+  "scale": {
+    "5": "all 5 neighbours closely related",
+    "4": "4 closely related",
+    "3": "2-3",
+    "2": "1",
+    "1": "none"
+  },
+  "ratings": [
+    {
+      "paper": "on the complexity of the decisive problem in simple regular and weighted games",
+      "year": 2013,
+      "neighbours": [
+        "the complexity of mean payoff games using universal graphs",
+        "the complexity of testing properties of simple games",
+        "bounding the uncertainty of graphical games the complexity of simple requirements pareto and strong nash equilibria",
+        "the complexity of power index comparison",
+        "graph operations on parity games and polynomial time algorithms"
+      ],
+      "judgement(1-5)": 4
+    },
+    {
+      "paper": "dynamic coverage of mobile sensor networks",
+      "year": 2011,
+      "neighbours": [
+        "push pull autonomous deployment of mobile sensors for a complete coverage",
+        "scheduling sensors for guaranteed sparse coverage",
+        "maximizing barrier coverage lifetime with mobile sensors",
+        "distributed restoring of barrier coverage in wireless sensor networks using limited mobility sensors",
+        "weak coverage of a rectangular barrier"
+      ],
+      "judgement(1-5)": 4
+    },
+    {
+      "paper": "exploring query categorisation for query expansion a study",
+      "year": 2015,
+      "neighbours": [
+        "improving query expansion using wordnet",
+        "xu an automated query expansion and optimization tool",
+        "query expansion based on clustered results",
+        "automated query expansion using high dimensional clustering",
+        "remedies against the vocabulary gap in information retrieval"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "bayesian mechanism design with efficiency privacy and approximate truthfulness",
+      "year": 2014,
+      "neighbours": [
+        "truthful mechanisms for agents that value privacy",
+        "impossibility of differentially private universally optimal mechanisms",
+        "mechanism design in large games incentives and privacy",
+        "approximately optimal mechanism design via differential privacy",
+        "privacy and mechanism design"
+      ],
+      "judgement(1-5)": 4
+    },
+    {
+      "paper": "problem solving in id logic with aggregates some experiments",
+      "year": 2000,
+      "neighbours": [
+        "predicate logic as a modelling language the idp system",
+        "a framework for bottom up simulation of sld resolution",
+        "vicious circle principle and logic programs with aggregates",
+        "an unfolding based semantics for logic programming with aggregates",
+        "complexity and compilation of gz aggregates in answer set programming"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "discovering discrete latent topics with neural variational inference",
+      "year": 2017,
+      "neighbours": [
+        "nonparametric topic modeling with neural inference",
+        "dirichlet belief networks for topic structure learning",
+        "provable algorithms for inference in topic models",
+        "deep temporal recurrent replicated softmax for topical trends over time",
+        "continuous time dynamic topic models"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "the curse of concentration in robust learning evasion and poisoning attacks from concentration of measure",
+      "year": 2018,
+      "neighbours": [
+        "adversarial risk and robustness general definitions and implications for the uniform distribution",
+        "are adversarial examples inevitable",
+        "can adversarially robust learning leverage computational hardness",
+        "adversarial vulnerability for any classifier",
+        "analysis of classifiers robustness to adversarial perturbations"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "predicting rich drug drug interactions via biomedical knowledge graphs and text jointly embedding",
+      "year": 2017,
+      "neighbours": [
+        "safe medicine recommendation via medical knowledge graph embedding",
+        "provenance centered dataset of drug drug interactions",
+        "drug similarity integration through attentive multi view graph auto encoders",
+        "knowledge graph completion to predict polypharmacy side effects",
+        "predicting drug target interactions via sparse learning"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "ergodic measure preserving flows",
+      "year": 2018,
+      "neighbours": [
+        "ergodic inference accelerate convergence by optimisation",
+        "convolutional normalizing flows",
+        "fixing variational bayes deterministic variational inference for bayesian neural networks",
+        "deterministic variational inference for robust bayesian neural networks",
+        "advances in variational inference"
+      ],
+      "judgement(1-5)": 4
+    },
+    {
+      "paper": "the stretch factor of hexagon delaunay triangulations",
+      "year": 2017,
+      "neighbours": [
+        "the stretch factor of the delaunay triangulation is less than 1 998",
+        "the stretch factor of l_1 and l_ infty delaunay triangulations",
+        "degree four plane spanners simpler and better",
+        "nice point sets can have nasty delaunay triangulations",
+        "on numbers of pseudo triangulations"
+      ],
+      "judgement(1-5)": 4
+    },
+    {
+      "paper": "on green multicasting over cognitive radio fading channels",
+      "year": 2018,
+      "neighbours": [
+        "joint beamforming and antenna selection for sum rate maximization in cognitive radio networks",
+        "energy efficient power adaptation for cognitive radio systems under imperfect channel sensing",
+        "multicasting in cognitive radio networks",
+        "multi channel sensing and resource allocation in energy constrained cognitive radio networks",
+        "distributed energy efficient cross layer optimization for multihop mimo cognitive radio networks with primary user rate protection"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "multi scale convolutional stack aggregation for robust white matter hyperintensities segmentation",
+      "year": 2018,
+      "neighbours": [
+        "ensemble of multi sized fcns to improve white matter lesion segmentation",
+        "improving automated multiple sclerosis lesion segmentation with a cascaded 3d convolutional neural network approach",
+        "one shot domain adaptation in multiple sclerosis lesion segmentation using convolutional neural networks",
+        "shallow vs deep learning architectures for white matter lesion segmentation in the early stages of multiple sclerosis",
+        "multi stream 3d fcn with multi scale deep supervision for multi modality isointense infant brain mr image segmentation"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "performance of mmse mimo receivers a large n analysis for correlated channels",
+      "year": 2009,
+      "neighbours": [
+        "on the outage capacity of correlated multiple path mimo channels",
+        "asymptotic mutual information statistics of separately correlated rician fading mimo channels",
+        "large n analysis of amplify and forward mimo relay channels with correlated rayleigh fading",
+        "achievable sum rate of mimo mmse recievers a general analytic framework",
+        "asymptotics of transmit antenna selection impact of multiple receive antennas"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "cascade r cnn delving into high quality object detection",
+      "year": 2017,
+      "neighbours": [
+        "craft objects from images",
+        "learning chained deep features and classifiers for cascade in object detection",
+        "cascade region proposal and global context for deep object detection",
+        "weakly supervised cascaded convolutional networks",
+        "accurate single stage detector using recurrent rolling convolution"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "secret sharing ldpc codes for the bpsk constrained gaussian wiretap channel",
+      "year": 2011,
+      "neighbours": [
+        "ldpc code design for the bpsk constrained gaussian wiretap channel",
+        "performance assessment and design of finite length ldpc codes for the gaussian wiretap channel",
+        "ldpc codes over gaussian multiple access wiretap channel",
+        "ldpc coded transmissions over the gaussian broadcast channel with confidential messages",
+        "on ldpc codes for gaussian interference channels"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "tree search techniques for minimizing detectability and maximizing visibility",
+      "year": 2018,
+      "neighbours": [
+        "facing multiple attacks in adversarial patrolling games with alarmed targets",
+        "strategy synthesis in adversarial patrolling games",
+        "single agent policy tree search with guarantees",
+        "automated planning in repeated adversarial games",
+        "dynamic programming for one sided partially observable pursuit evasion games"
+      ],
+      "judgement(1-5)": 2
+    },
+    {
+      "paper": "opinion dynamics in social networks with hostile camps consensus vs polarization",
+      "year": 2016,
+      "neighbours": [
+        "modulus consensus in discrete time signed networks and properties of special recurrent inequalities",
+        "novel multidimensional models of opinion dynamics in social networks",
+        "randomized consensus with attractive and repulsive links",
+        "phase transition of the 2 choices dynamics on core periphery networks",
+        "ignoring extreme opinions in complex networks the impact of heterogeneous thresholds"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "blind image deblurring using class adapted image priors",
+      "year": 2017,
+      "neighbours": [
+        "learning a discriminative prior for blind image deblurring",
+        "blind image deconvolution using deep generative priors",
+        "image restoration and reconstruction using variable splitting and class adapted image priors",
+        "image restoration with locally selected class adapted models",
+        "recent progress in image deblurring"
+      ],
+      "judgement(1-5)": 4
+    },
+    {
+      "paper": "intrinsic light field images",
+      "year": 2016,
+      "neighbours": [
+        "intrinsic light fields",
+        "4d temporally coherent light field video",
+        "detailed surface geometry and albedo recovery from rgb d video under natural illumination",
+        "geometry consistent light field super resolution via graph based regularization",
+        "light field blind motion deblurring"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "high dimensional regression with gaussian mixtures and partially latent response variables",
+      "year": 2015,
+      "neighbours": [
+        "regularized em algorithms a unified framework and statistical guarantees",
+        "learnable explicit density for continuous latent space and variational inference",
+        "latent regression bayesian network for data representation",
+        "implicit reparameterization gradients",
+        "likelihood almost free inference networks"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "finite state multiple access wiretap channel with delayed feedback",
+      "year": 2017,
+      "neighbours": [
+        "finite state markov wiretap channel with delayed feedback",
+        "secrecy in mimo networks with no eavesdropper csit",
+        "multiple access wiretap channel with noiseless feedback",
+        "on the secrecy degrees of freedom of multi antenna wiretap channels with delayed csit",
+        "capacity region of finite state multiple access channel with delayed state information at the transmitters"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "improved bounds on the stretch factor of y_4",
+      "year": 2016,
+      "neighbours": [
+        "\u03c0 2 angle yao graphs are spanners",
+        "an infinite class of sparse yao spanners",
+        "almost all even yao yao graphs are spanners",
+        "the yao graph y_5 is a spanner",
+        "on the stretch factor of the theta 4 graph"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "1d modeling of sensor selection problem for weak barrier coverage and gap mending in wireless sensor networks",
+      "year": 2017,
+      "neighbours": [
+        "approximation algorithms for deployment of sensors for line segment coverage in wireless sensor networks",
+        "algorithms on minimizing the maximum sensor movement for barrier coverage of a linear domain",
+        "weak coverage of a rectangular barrier",
+        "approximation algorithms for minimizing maximum sensor movement for line barrier coverage in the plane",
+        "optimally approximating the coverage lifetime of wireless sensor networks"
+      ],
+      "judgement(1-5)": 5
+    },
+    {
+      "paper": "caching incentive design in wireless d2d networks a stackelberg game approach",
+      "year": 2016,
+      "neighbours": [
+        "incentive mechanism design for cache assisted d2d communications a mobility aware approach",
+        "towards a marketplace for mobile content dynamic pricing and proactive caching",
+        "a stackelberg game for incentive proactive caching mechanisms in wireless networks",
+        "wireless content caching for small cell and d2d networks",
+        "coded caching in partially cooperative d2d communication networks"
+      ],
+      "judgement(1-5)": 3
+    },
+    {
+      "paper": "frequency selective vandermonde decomposition of toeplitz matrices with applications",
+      "year": 2016,
+      "neighbours": [
+        "vandermonde decomposition of multilevel toeplitz matrices with application to multidimensional super resolution",
+        "exact dimensionality reduction for partial line spectra estimation problems",
+        "off the grid two dimensional line spectral estimation with prior information",
+        "music for single snapshot spectral estimation stability and super resolution",
+        "low dimensional atomic norm representations in line spectral estimation"
+      ],
+      "judgement(1-5)": 4
+    }
+  ]
+}
