@@ -130,7 +130,7 @@ These are lower bounds, not pinned versions.
 
 **Committed results:** the repository does not record the hardware or exact package versions used to produce them.
 
-**Test environment** (December 9, 2026): Windows 11 (10.0.26300), AMD64 Family 25 Model 68 (AuthenticAMD), 16 logical cores, Python 3.14.2. This machine was used to run the tests, not to produce the committed results.
+**Test environment** (December 9, 2026): Windows 11 (10.0.26300), AMD64 Family 25 Model 68 (AuthenticAMD), 16 logical cores, Python 3.14.2. This machine was used to run the tests and the Spark check, not to produce the committed results. The Spark check also used Java 17 (Microsoft OpenJDK), `pyspark==4.3.0` and `py4j==0.10.9.9`.
 
 <details>
 <summary>pip freeze of the test environment</summary>
@@ -267,6 +267,22 @@ make spark-demo   # compares Spark and SciPy PageRank on 5k synthetic papers
 make app          # http://127.0.0.1:8000 (synthetic corpus)
 ```
 
+Spark needs Java 17 or newer. Without `make`, run `python scripts/spark_demo.py`. On Windows PowerShell, first set:
+
+```powershell
+$env:PYSPARK_PYTHON = (Get-Command python).Source
+$env:PYSPARK_DRIVER_PYTHON = $env:PYSPARK_PYTHON
+```
+
+**Spark check result** (December 10, 2026, 5,000 synthetic papers, local mode):
+
+| PageRank implementation | Time | Largest difference |
+|---|---|---|
+| SciPy | 0.02 s | reference |
+| PySpark | 163.93 s | 3.73e-10 |
+
+Spark reproduces the SciPy values but is far slower at this size on one machine. This is a correctness check, not a scaling result. The Spark module is not connected to the experiment pipeline: all reported results use SciPy, and no cluster-scale run was done.
+
 API routes: `GET /api/info`, `GET /api/search?q=`, `GET /api/sample`, `POST /api/recommend` (JSON with `title`, `abstract`, `seeds`, `method`, `n`). The app reads tuned weights from `<output_dir>/summary.json`.
 
 ## 5. Results summary
@@ -284,6 +300,10 @@ ogbn-arxiv, 500 test queries, 3 seeds (`full/results_main.csv`):
 | hybrid_linear | 0.4015 | 0.2621 | 0.3162 | 48.9 |
 
 Removing the proximity features causes the largest drop (0.4015 to 0.3179).
+
+With no seeds, `hybrid_linear` reaches NDCG@10 = 0.299, against 0.177 for `embedding_only` and 0.029 for `graph_only`.
+
+On the real corpus, HNSW retrieval over 120,740 papers had a p95 latency of 4.8 ms. Citation agreement among embedding neighbours was 0.413, against 0.015 for random papers (200 probe papers, 10 neighbours each). The full table with all 10 methods is in `full/RESULTS.md`.
 
 The scale benchmark measured FAISS top-1000 p95 latency of 21.3 ms (flat) and 3.7 ms (HNSW, recall 0.906 against exact). Personalised PageRank cost about 129 ms per query (16.6 s for a batch of 128). The benchmark uses random synthetic vectors and edges, so it measures system cost only.
 
@@ -325,8 +345,6 @@ A human score sheet (Group 3) rated the 5 nearest neighbours of each of 25 probe
 
 - A second independent human rating, and human inter-rater agreement, were not collected.
 - `scripts/fetch_semantic_scholar.py` is marked in its own docstring as never executed.
-- `spark_graph.py` is not connected to the experiment pipeline, and no Spark output is committed.
-- SPECTER2 is mentioned in the config but has no committed results.
 - Code comments mention `docs/PROTOCOL.md`, which is not in the repository. Section 2 describes the protocol.
 
 ## 6. Verification and ownership
@@ -346,14 +364,14 @@ The committed 500-query summary reports all 10 leakage checks passing on both sp
 
 The mid-term report (October 27, 2026) recorded 41 tests passing and 1 skipped. The frozen version defines 42 test functions.
 
-**Latest test run** (Nohin Sabu, December 9, 2026, environment in section 3):
+**Latest test run** (Nohin Sabu, December 10, 2026, environment in section 3, with Spark installed):
 
 ```
 > python -m pytest -q
-41 passed, 1 skipped in 26.68s
+42 passed, 7 warnings in 199.20s
 ```
 
-The skipped test is the Spark comparison: PySpark was not installed.
+The warnings come from the Spark test (PyArrow not installed, and a pandas deprecation). An earlier run without PySpark gave 41 passed, 1 skipped.
 
 ### Ownership
 
