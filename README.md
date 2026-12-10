@@ -124,13 +124,13 @@ pip install -r requirements-optional.txt   # needed for ogbn-arxiv (sentence-tra
 | pytest / networkx | 8.0 / 3.0 | tests |
 | requests | 2.31 | Semantic Scholar script |
 | sentence-transformers | 2.7 | optional, real-data embeddings |
-| pyspark (plus a Java runtime) | 3.5 | optional, Spark path |
+| pyspark| 3.5 | Spark path |
 
 These are lower bounds, not pinned versions.
 
-**Committed results:** the repository does not record the hardware or exact package versions used to produce them.
 
-**Test environment** (December 9, 2026): Windows 11 (10.0.26300), AMD64 Family 25 Model 68 (AuthenticAMD), 16 logical cores, Python 3.14.2. This machine was used to run the tests and the Spark check, not to produce the committed results. The Spark check also used Java 17 (Microsoft OpenJDK), `pyspark==4.3.0` and `py4j==0.10.9.9`.
+**Test environment**: The experiment was run in Google Colab with the runtime set to a T4 GPU and also CUDA availability
+
 
 <details>
 <summary>pip freeze of the test environment</summary>
